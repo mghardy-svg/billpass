@@ -18,7 +18,8 @@ const features = [
       'Our model analyzes historical data, campaign finances, and demographics to estimate passage probability.',
     icon: BarChart3,
     href: '/predictions',
-    color: 'bg-blue-700',
+    iconLabel: '▐▌',
+    color: 'bg-[#1a3a6b]',
   },
   {
     title: 'Campaign Finance Analysis',
@@ -26,7 +27,8 @@ const features = [
       'Track real-time campaign contributions and spending from Cal-Access data.',
     icon: DollarSign,
     href: '/propositions',
-    color: 'bg-red-700',
+    iconLabel: '$',
+    color: 'bg-[#B22222]',
   },
   {
     title: 'What-If Scenarios',
@@ -34,10 +36,10 @@ const features = [
       'Run simulations with different funding levels, turnout rates, or ballot framing.',
     icon: Zap,
     href: '/scenarios',
-    color: 'bg-blue-600',
+    iconLabel: '↯',
+    color: 'bg-[#1a3a6b]',
   },
 ];
-
 
 const dataSources = [
   {
@@ -66,182 +68,299 @@ const stats = [
 
 export default function HomePage() {
   return (
-    <div className="animate-fade-in bg-white">
-      <section className="bg-white py-20 border-b-4 border-blue-900">
+    <div className="animate-fade-in bg-white font-['Barlow',sans-serif]">
+
+      {/* ── Hero ── */}
+      <section className="py-20 border-b-4 border-gray-900">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="flex justify-center mb-6">
-              <Badge className="bg-blue-900 text-white border-0 px-6 py-2 text-sm font-semibold">
-                Beta Release — 2026 Election Cycle
-              </Badge>
+          <div className="max-w-4xl mx-auto">
+
+            {/* Flag stripe */}
+            <div className="flex h-2 mb-8">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="flex-1" style={{ background: i % 2 === 0 ? '#B22222' : '#1a3a6b' }} />
+              ))}
             </div>
-            <h1 className="font-display text-display-xl md:text-6xl font-bold mb-6 text-gray-900">
-              California Proposition
-              <span className="block text-blue-900 mt-2">
-                Predictor & Analyzer
-              </span>
+
+            {/* Badge */}
+            <span
+              className="inline-block text-white text-xs font-bold tracking-widest uppercase px-3 py-1 mb-6"
+              style={{ background: '#B22222', fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
+              Beta Release — 2026 Election Cycle
+            </span>
+
+            {/* Headline */}
+            <h1
+              className="text-7xl font-black uppercase leading-none tracking-tight mb-2"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
+              California
+              <span className="block" style={{ color: '#1a3a6b' }}>Proposition</span>
+              <span className="block" style={{ color: '#B22222' }}>Predictor</span>
             </h1>
-            <p className="text-xl text-gray-700 mb-10 leading-relaxed max-w-3xl mx-auto">
-              Data-driven analysis for statewide ballot measures using real campaign finance data
-              from Cal-Access and historical voting results from Ballotpedia and the CA Secretary of State.
+
+            <hr className="border-t-2 border-gray-900 my-4" />
+
+            <p className="text-base italic text-gray-600 mb-6 max-w-2xl leading-relaxed">
+              Data-driven intelligence for statewide ballot measures — powered by Cal-Access
+              campaign finance records, Ballotpedia history, and the CA Secretary of State.
             </p>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 max-w-3xl mx-auto">
-              {stats.map((stat) => (
-                <div key={stat.label} className="bg-gray-50 border-2 border-gray-200 rounded p-4">
-                  <div className="flex items-center justify-center mb-2">
-                    <stat.icon className="h-5 w-5 text-blue-900" />
-                  </div>
-                  <div className="text-2xl font-bold text-gray-900 font-display">{stat.value}</div>
-                  <div className="text-xs text-gray-600 mt-1">{stat.label}</div>
+            {/* Stats row */}
+            <div className="grid grid-cols-4 border-2 border-gray-900 mb-8">
+              {stats.map((stat, i) => (
+                <div
+                  key={stat.label}
+                  className={`py-4 px-3 text-center ${i < stats.length - 1 ? 'border-r-2 border-gray-900' : ''}`}
+                >
+                  <span
+                    className="block text-4xl font-black leading-none"
+                    style={{ color: '#B22222', fontFamily: "'Barlow Condensed', sans-serif" }}
+                  >
+                    {stat.value}
+                  </span>
+                  <span className="block text-xs font-semibold tracking-widest uppercase text-gray-500 mt-1">
+                    {stat.label}
+                  </span>
                 </div>
               ))}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            {/* CTAs */}
+            <div className="flex gap-3 flex-wrap">
               <Link href="/propositions">
-                <Button size="lg" className="bg-blue-900 text-white hover:bg-blue-800 px-8 py-6 text-lg font-semibold">
-                  View All Propositions
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
+                <button
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase text-white transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  style={{
+                    background: '#1a3a6b',
+                    fontFamily: "'Barlow Condensed', sans-serif",
+                    boxShadow: 'none',
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.boxShadow = '4px 4px 0 #B22222')}
+                  onMouseLeave={e => (e.currentTarget.style.boxShadow = 'none')}
+                >
+                  View All Propositions <ArrowRight className="w-4 h-4" />
+                </button>
               </Link>
               <Link href="/scenarios">
-                <Button size="lg" className="bg-red-700 text-white hover:bg-red-800 px-8 py-6 text-lg font-semibold">
-                  Run What-If Analysis
-                  <Zap className="ml-2 h-5 w-5" />
-                </Button>
+                <button
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase text-white transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  style={{
+                    background: '#B22222',
+                    fontFamily: "'Barlow Condensed', sans-serif",
+                    boxShadow: 'none',
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.boxShadow = '4px 4px 0 #1a3a6b')}
+                  onMouseLeave={e => (e.currentTarget.style.boxShadow = 'none')}
+                >
+                  Run What-If Analysis <Zap className="w-4 h-4" />
+                </button>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
+      {/* ── Features ── */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <Badge className="mb-4 bg-white text-blue-900 border-2 border-blue-900">
+
+          <div className="flex items-center gap-4 mb-4">
+            <span
+              className="text-xs font-bold tracking-widest uppercase border-2 border-gray-900 px-3 py-1"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
               Platform Features
-            </Badge>
-            <h2 className="font-display text-display-lg font-bold text-gray-900 mb-4">
-              Comprehensive Analysis Tools
-            </h2>
-            <p className="text-gray-700 text-lg max-w-2xl mx-auto">
-              Our platform combines multiple authoritative data sources to provide accurate
-              predictions and deep insights into California ballot propositions.
-            </p>
+            </span>
+            <div className="flex-1 h-0.5 bg-gray-900" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {features.map((feature) => (
+          <h2
+            className="text-4xl font-black uppercase tracking-wide mb-2"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            Comprehensive Analysis Tools
+          </h2>
+          <p className="text-sm text-gray-500 mb-8 max-w-xl leading-relaxed">
+            Our platform combines multiple authoritative data sources to deliver accurate
+            predictions and deep insight into California ballot propositions.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 border-2 border-gray-900">
+            {features.map((feature, i) => (
               <Link key={feature.title} href={feature.href}>
-                <Card className="h-full hover:shadow-xl transition-shadow cursor-pointer bg-white border-2 border-gray-200">
-                  <CardHeader>
-                    <div className={`w-14 h-14 rounded ${feature.color} flex items-center justify-center mb-4`}>
-                      <feature.icon className="h-7 w-7 text-white" />
-                    </div>
-                    <CardTitle className="text-xl text-gray-900 font-display">
-                      {feature.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 leading-relaxed">{feature.description}</p>
-                  </CardContent>
-                </Card>
+                <div
+                  className={`p-6 h-full cursor-pointer transition-colors hover:bg-white ${
+                    i < features.length - 1 ? 'border-b-2 md:border-b-0 md:border-r-2 border-gray-900' : ''
+                  }`}
+                >
+                  <div
+                    className={`w-9 h-9 flex items-center justify-center text-white font-black text-base mb-4 ${feature.color}`}
+                    style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                  >
+                    {feature.iconLabel}
+                  </div>
+                  <h3
+                    className="text-base font-bold uppercase tracking-wide mb-2"
+                    style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                  >
+                    {feature.title}
+                  </h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{feature.description}</p>
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
+      {/* ── Live Tracking ── */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <Badge className="mb-3 bg-red-700 text-white border-0">
-              Live Tracking
-            </Badge>
-            <h2 className="font-display text-display-md font-bold text-gray-900">
-              2026 Ballot Measures
-            </h2>
-            <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
-              Predictions for upcoming California propositions based on real campaign finance
-              data from Cal-Access and historical election results from Ballotpedia.
-            </p>
+
+          <div className="flex items-center gap-2 mb-4">
+            <span className="w-2.5 h-2.5 rounded-full animate-pulse" style={{ background: '#B22222' }} />
+            <span
+              className="text-xs font-bold tracking-widest uppercase"
+              style={{ color: '#B22222', fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
+              Live Tracking — 2026 Ballot Measures
+            </span>
           </div>
 
-          <div className="text-center">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="flex-1 h-0.5 bg-gray-900" />
+            <span
+              className="text-xs font-bold tracking-widest uppercase border-2 border-gray-900 px-3 py-1"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
+              2026 Measures
+            </span>
+            <div className="flex-1 h-0.5 bg-gray-900" />
+          </div>
+
+          <h2
+            className="text-4xl font-black uppercase tracking-wide mb-2"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            2026 Ballot Measures
+          </h2>
+          <p className="text-sm text-gray-500 mb-8 max-w-xl leading-relaxed">
+            Predictions for upcoming California propositions based on real campaign finance
+            data from Cal-Access and historical election results from Ballotpedia.
+          </p>
+
+          <div className="flex gap-3 flex-wrap">
             <Link href="/predictions">
-              <Button size="lg" className="bg-blue-900 text-white hover:bg-blue-800 px-8 py-6 text-lg font-semibold">
-                View Predictions Dashboard
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <button
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase text-white"
+                style={{ background: '#1a3a6b', fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                View Predictions Dashboard <ArrowRight className="w-4 h-4" />
+              </button>
             </Link>
-            <Link href="/propositions" className="ml-4">
-              <Button size="lg" variant="outline" className="border-2 border-blue-900 text-blue-900 hover:bg-blue-900 hover:text-white px-8 py-6 text-lg font-semibold">
-                Browse All Propositions
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+            <Link href="/propositions">
+              <button
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase border-2 border-gray-900"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                Browse All Propositions <ArrowRight className="w-4 h-4" />
+              </button>
             </Link>
           </div>
         </div>
       </section>
 
+      {/* ── Data Sources ── */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <Badge className="mb-4 bg-white text-gray-700 border-2 border-gray-300">
+
+          <div className="flex items-center gap-4 mb-4">
+            <span
+              className="text-xs font-bold tracking-widest uppercase border-2 border-gray-900 px-3 py-1"
+              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            >
               Data Sources
-            </Badge>
-            <h2 className="font-display text-display-md font-bold text-gray-900 mb-4">
-              Powered by Official Government Data
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Our predictions are built on publicly available, authoritative data sources
-              from California state agencies and federal databases
-            </p>
+            </span>
+            <div className="flex-1 h-0.5 bg-gray-900" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <h2
+            className="text-4xl font-black uppercase tracking-wide mb-2"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            Powered by Official Government Data
+          </h2>
+          <p className="text-sm text-gray-500 mb-8 max-w-xl leading-relaxed">
+            Predictions built on publicly available, authoritative sources from California
+            state agencies and federal databases.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {dataSources.map((source) => (
               <a
                 key={source.name}
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-6 bg-white rounded border-2 border-gray-200 hover:border-blue-900 hover:shadow-lg transition-all text-center"
+                className="p-5 border-2 border-gray-900 text-center transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111]"
               >
-                <div className="w-12 h-12 bg-blue-900 rounded flex items-center justify-center mx-auto mb-4">
-                  <ExternalLink className="h-6 w-6 text-white" />
+                <div
+                  className="w-9 h-9 flex items-center justify-center mx-auto mb-3"
+                  style={{ background: '#1a3a6b' }}
+                >
+                  <ExternalLink className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="font-display font-bold text-gray-900 mb-2">
+                <span
+                  className="block text-sm font-bold uppercase tracking-wide mb-1"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                >
                   {source.name}
-                </h3>
-                <p className="text-sm text-gray-600">{source.description}</p>
+                </span>
+                <span className="block text-xs text-gray-500">{source.description}</span>
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-blue-900 border-t-4 border-red-700">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display text-display-lg font-bold text-white mb-4">
-            Ready to Explore Proposition Predictions?
+      {/* ── CTA Banner ── */}
+      <section
+        className="py-20 border-t-4"
+        style={{ background: '#1a3a6b', borderColor: '#B22222' }}
+      >
+        <div className="container mx-auto px-4">
+          <h2
+            className="text-5xl font-black uppercase leading-none text-white mb-3"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            Ready to explore<br />proposition predictions?
           </h2>
-          <p className="text-blue-100 mb-10 max-w-2xl mx-auto text-lg">
-            Dive into detailed analysis, run what-if scenarios, and understand how
-            ballot measures might affect California's legislative landscape.
+          <p className="text-sm text-blue-200 mb-8 max-w-xl leading-relaxed">
+            Dive into detailed analysis, run what-if scenarios, and understand how ballot
+            measures shape California's legislative landscape.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex gap-3 flex-wrap">
             <Link href="/propositions">
-              <Button size="lg" className="bg-white text-blue-900 hover:bg-gray-100 px-8 py-6 text-lg font-semibold">
-                Get Started
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <button
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase transition-all"
+                style={{
+                  background: '#fff',
+                  color: '#1a3a6b',
+                  fontFamily: "'Barlow Condensed', sans-serif",
+                }}
+              >
+                Get Started <ArrowRight className="w-4 h-4" />
+              </button>
             </Link>
             <Link href="/about">
-              <Button size="lg" className="bg-red-700 text-white hover:bg-red-800 px-8 py-6 text-lg font-semibold">
-                Learn About Our Methodology
-              </Button>
+              <button
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase border-2 border-white text-white"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                Our Methodology
+              </button>
             </Link>
           </div>
         </div>
